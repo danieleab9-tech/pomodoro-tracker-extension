@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo" aria-hidden="true"></span> Pomodoro Tracker</h1>
+    <span class="tag">prototipo</span>
+  </header>
+
+  <section id="consent" class="card" hidden>
+    <h2>Antes de empezar</h2>
+    <p>Esta herramienta es parte de un estudio académico. Puede leer los <strong>contadores de la semana</strong> de tu Classroom (cuántas tareas hechas, faltantes y pendientes). Si decides enviar tu estado, solo se mandan <strong>conteos</strong>
+      (tareas hechas, faltantes y pendientes, y Pomodoros) con un <strong>código anónimo</strong>, a un formulario de Google Forms del estudio. Nunca el nombre de tus tareas, tus materias, tus calificaciones ni tus datos personales.</p>
+    <label class="check"><input type="checkbox" id="consent-ok"> Acepto compartir esos conteos cuando yo pulse «Enviar mi estado».</label>
+    <button id="consent-btn" class="primary" disabled>Continuar</button>
+  </section>
+
+  <main id="app" hidden>
+    <nav class="modes" aria-label="Modo">
+      <button data-mode="work" class="on">Trabajo 25</button>
+      <button data-mode="short">Descanso 5</button>
+      <button data-mode="long">Larga 15</button>
+    </nav>
+
+    <section class="timer card">
+      <div id="time" class="time" role="timer" aria-live="off">25:00</div>
+      <div class="row">
+        <button id="start" class="primary">Iniciar</button>
+        <button id="reset">Reiniciar</button>
+      </div>
+      <p id="aviso" class="muted" role="status"></p>
+      <p class="muted">Pomodoros de hoy: <strong id="pomos-hoy">0</strong> · Esta semana: <strong id="pomos-sem">0</strong></p>
+    </section>
+
+    <section class="classroom card">
+      <h2>Mi Classroom</h2>
+      <p class="muted">Lee los contadores de esta semana de tu propio Classroom (abre unas pestañas un momento y las cierra). No se guarda ni se envía el nombre de ninguna tarea.</p>
+      <button id="cr-read" class="primary wide">Leer mi Classroom</button>
+      <p id="cr-msg" class="muted" role="status"></p>
+    </section>
+
+    <section class="tasks card">
+      <h2>Mis tareas (manual, opcional)</h2>
+      <form id="task-form" autocomplete="off">
+        <input id="task-name" type="text" placeholder="Nueva tarea" maxlength="60" required aria-label="Nombre de la tarea">
+        <input id="task-due" type="datetime-local" required aria-label="Fecha límite">
+        <button class="primary" type="submit">Añadir</button>
+      </form>
+      <ul id="task-list"></ul>
+      <div class="stats">
+        <div><b id="st-ok">0</b><span id="st-ok-l">a tiempo</span></div>
+        <div><b id="st-late">0</b><span id="st-late-l">tarde</span></div>
+        <div><b id="st-pend">0</b><span id="st-pend-l">pendientes</span></div>
+      </div>
+    </section>
+
+    <section class="send card">
+      <button id="send" class="primary wide">Enviar mi estado</button>
+      <p id="send-msg" class="muted" role="status"></p>
+      <details>
+        <summary>Qué se envía y ajustes</summary>
+        <pre id="preview" aria-label="Vista previa de lo que se envía"></pre>
+        <label class="field">Dirección de envío (webhook)
+          <input id="endpoint" type="url" placeholder="vacío = formulario del estudio · «demo» = no enviar">
+        </label>
+        <p class="muted">Código anónimo: <code id="anon"></code></p>
+      </details>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="classroom.js"></script>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
